@@ -21,4 +21,17 @@ AI in the workplace, LLM-backed workflows, developer productivity, Counter-Strik
 
 ## 📊 Languages
 <!-- LANGUAGES:START -->
+| Language | Usage | % |
+|:--|:--|--:|
+| JavaScript | `█████████░░░░░░░░░░░` | 46.1% |
+| C# | `██████░░░░░░░░░░░░░░` | 29.5% |
+| HTML | `█░░░░░░░░░░░░░░░░░░░` | 6.2% |
+| TypeScript | `█░░░░░░░░░░░░░░░░░░░` | 5.8% |
+| Java | `█░░░░░░░░░░░░░░░░░░░` | 5.2% |
+| CSS | `█░░░░░░░░░░░░░░░░░░░` | 4.0% |
+| PowerShell | `░░░░░░░░░░░░░░░░░░░░` | 1.4% |
+| Python | `░░░░░░░░░░░░░░░░░░░░` | 1.1% |
+| Other | `░░░░░░░░░░░░░░░░░░░░` | 0.7% |
+
+<sub>By bytes of code across 15 repositories, public and private. Updated automatically.</sub>
 <!-- LANGUAGES:END -->
