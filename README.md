@@ -18,3 +18,7 @@ AI in the workplace, LLM-backed workflows, developer productivity, Counter-Strik
 ## 📫 Connect
 - LinkedIn: [Leif Hausken](https://www.linkedin.com/in/leif-hausken-56723220b/)
 - Discord: `leifj`
+
+## 📊 Languages
+<!-- LANGUAGES:START -->
+<!-- LANGUAGES:END -->
