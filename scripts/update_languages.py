@@ -3,7 +3,7 @@
 
 Sums the bytes GitHub's linguist reports for every repo the token's owner
 owns (public and private, forks and archived repos skipped by default) and
-writes a markdown table between the LANGUAGES markers in README.md.
+draws them as languages.svg, linked between the LANGUAGES markers in README.md.
 
 Environment:
   GH_TOKEN          token with read access to all your repos (required)
@@ -50,27 +50,62 @@ def list_repos(token):
     return repos
 
 
-def bar(pct, width=20):
-    filled = round(pct / 100 * width)
-    return "█" * filled + "░" * (width - filled)
+# GitHub linguist colors for common languages; anything else falls back to gray.
+COLORS = {
+    "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Python": "#3572A5",
+    "C#": "#178600", "Java": "#b07219", "HTML": "#e34c26", "CSS": "#663399",
+    "SCSS": "#c6538c", "PowerShell": "#012456", "Shell": "#89e051",
+    "C": "#555555", "C++": "#f34b7d", "Go": "#00ADD8", "Rust": "#dea584",
+    "Kotlin": "#A97BFF", "Swift": "#F05138", "PHP": "#4F5D95", "Ruby": "#701516",
+    "Dart": "#00B4AB", "Vue": "#41b883", "Svelte": "#ff3e00", "Lua": "#000080",
+    "Dockerfile": "#384d54", "Jupyter Notebook": "#DA5B0B", "TSQL": "#e38c00",
+    "Batchfile": "#C1F12E", "Makefile": "#427819", "Other": "#8b949e",
+}
+SVG = os.path.join(os.path.dirname(__file__), "..", "languages.svg")
 
 
-def build_table(totals, top_n, repo_count):
+def esc(s):
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def rank(totals, top_n):
     grand = sum(totals.values())
     ranked = sorted(totals.items(), key=lambda kv: kv[1], reverse=True)
     top, rest = ranked[:top_n], ranked[top_n:]
     if rest:
         top.append(("Other", sum(b for _, b in rest)))
-    lines = [
-        "| Language | Usage | % |",
-        "|:--|:--|--:|",
+    return [(lang, b / grand * 100) for lang, b in top]
+
+
+def build_svg(rows, repo_count):
+    width, pad, bar_y, bar_h = 480, 20, 20, 10
+    inner = width - 2 * pad
+    cols, row_h, list_y = 2, 26, bar_y + bar_h + 30
+    nrows = (len(rows) + cols - 1) // cols
+    height = list_y + nrows * row_h + 22
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
+        "<style>text{font:13px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#1f2328}"
+        ".pct{fill:#59636e}.note{font-size:11px;fill:#59636e}"
+        "@media (prefers-color-scheme:dark){text{fill:#e6edf3}.pct,.note{fill:#9198a1}}</style>",
+        f'<clipPath id="r"><rect x="{pad}" y="{bar_y}" width="{inner}" height="{bar_h}" rx="5"/></clipPath>',
+        '<g clip-path="url(#r)">',
     ]
-    for lang, b in top:
-        pct = b / grand * 100
-        lines.append(f"| {lang} | `{bar(pct)}` | {pct:.1f}% |")
-    lines.append("")
-    lines.append(f"<sub>By bytes of code across {repo_count} repositories, public and private. Updated automatically.</sub>")
-    return "\n".join(lines)
+    x = pad
+    for i, (lang, pct) in enumerate(rows):
+        w = inner - (x - pad) if i == len(rows) - 1 else inner * pct / 100
+        parts.append(f'<rect x="{x:.2f}" y="{bar_y}" width="{w + 1:.2f}" height="{bar_h}" fill="{COLORS.get(lang, "#8b949e")}"/>')
+        x += w
+    parts.append("</g>")
+    col_w = inner / cols
+    for i, (lang, pct) in enumerate(rows):
+        cx = pad + (i // nrows) * col_w
+        cy = list_y + (i % nrows) * row_h
+        parts.append(f'<circle cx="{cx + 5}" cy="{cy - 4}" r="5" fill="{COLORS.get(lang, "#8b949e")}"/>')
+        parts.append(f'<text x="{cx + 18}" y="{cy}">{esc(lang)} <tspan class="pct">{pct:.1f}%</tspan></text>')
+    parts.append(f'<text class="note" x="{pad}" y="{height - 10}">By bytes of code across {repo_count} repositories, public and private</text>')
+    parts.append("</svg>")
+    return "\n".join(parts)
 
 
 def main():
@@ -101,7 +136,9 @@ def main():
     if not totals:
         sys.exit("No language data found; check the token's repo access")
 
-    table = build_table(totals, top_n, counted)
+    with open(SVG, "w", encoding="utf-8") as f:
+        f.write(build_svg(rank(totals, top_n), counted))
+    table = '<img src="languages.svg" alt="Language usage across my repositories" />'
     with open(README, encoding="utf-8") as f:
         text = f.read()
     if START not in text or END not in text:
