@@ -1,15 +1,20 @@
-- Hi, I’m Leif Hausken,
+# Hi, I'm Leif 👋
 
-- I’m interested in .NET developement, Python scripting, and automation development.
+I'm a **Systems Developer at Federated Insurance**, where I build internal systems and tools for the business.
 
-- In my free time I plan to work on some python scripts that improve my knowledge of the language
+## 🔭 What I'm focused on
+- **AI-assisted development**: using AI tools and agents to design, write, test and ship software faster without giving up quality
+- **AI solutions in the enterprise**: putting LLMs to work on real business problems in ways that are explainable, governed and dependable
 
-- I currently work at Federated Insurance as a Systems Developer
+## 🛠️ Currently building
+- **[pfeffer-rattle](https://github.com/leifhauskendev/pfeffer-rattle)**: a decision engine for the card game Pfeffer, written in Rattle. The plan is to add a React front end so you can play against three bots.
 
-- Email: leifhauskendev@gmail.com
-- Discord: leifj
+## 🎮 For fun
+In my free time I build small **Counter-Strike** apps. Some are quality-of-life utilities, and others are tools to help me practice and play better.
 
-<!---
-leifhauskendev/leifhauskendev is a ✨ special ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-You can click the Preview link to take a look at your changes.
---->
+## 💬 Ask me about
+AI in the workplace, LLM-backed workflows, developer productivity, Counter-Strike, and Pfeffer strategy.
+
+## 📫 Connect
+- LinkedIn: [Leif Hausken](https://www.linkedin.com/in/leif-hausken-56723220b/)
+- Discord: `leifj`
